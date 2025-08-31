@@ -24,7 +24,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> with Ticker
   @override
   void initState() {
     super.initState();
-    product = dummyProducts.firstWhere((p) => p.id == widget.productId);
+    final product = dummyProducts.firstWhere(
+          (p) => p.id == widget.productId,
+      orElse: () => dummyProducts[0], // fallback product
+    );
+
 
     _animationController = AnimationController(
       duration: const Duration(milliseconds: 800),

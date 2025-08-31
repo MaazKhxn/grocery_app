@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'src/screens/home_screen.dart';
-import 'src/screens/product_details_screen.dart';
+import 'screens/home_screen.dart';
+import 'screens/product_details_screen.dart';
 
 void main() {
-  runApp(GroceryApp());
+  runApp(const GroceryApp());
 }
 
 final GoRouter _router = GoRouter(
@@ -24,6 +24,8 @@ final GoRouter _router = GoRouter(
 );
 
 class GroceryApp extends StatelessWidget {
+  const GroceryApp({super.key});
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp.router(
